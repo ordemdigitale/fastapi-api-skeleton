@@ -36,10 +36,10 @@ app.add_middleware(
 )
 
 # Import API routers
-from app.api.v1.endpoints.hello import hello_router
+# from app.api.v1.endpoints.hello import hello_router
 
 # Include API routers with prefixes
-app.include_router(hello_router, prefix="/api/v1/hello", tags=["hello"])
+# app.include_router(hello_router, prefix="/api/v1/hello", tags=["hello"])
 
 # Root endpoint for basic health check
 @app.get("/")

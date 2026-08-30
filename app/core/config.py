@@ -45,4 +45,4 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-settings = Settings()  # type: ignore[call-arg]  # Values are loaded from environment variables. / remove this comment if causing issues.
+settings = Settings()
