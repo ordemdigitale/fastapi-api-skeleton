@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pydantic import EmailStr, field_validator
 from sqlmodel import Field, Relationship, SQLModel
 
+from app.models.refresh_token import RefreshToken # remove if it causes circular import
+
 # --- Reusable base schemas
 class UserBase(SQLModel):
     username: str | None = Field(default=None, max_length=100)
@@ -67,7 +69,11 @@ class User(UserBase, table=True):
     # ── Relationships
     profile: "UserProfile | None" = Relationship(
         back_populates="user",
-        sa_relationship_kwargs={"uselist": False},
+        sa_relationship_kwargs={"uselist": False, "lazy": "selectin"},
+    )
+    refresh_tokens: list["RefreshToken"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
     )
 
     def __repr__(self) -> str:

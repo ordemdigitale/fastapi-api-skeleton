@@ -41,11 +41,11 @@ async def _startup() -> None:
     logger.info("[STARTUP] Starting FastAPI application...")
     
     # Test database connection before attempting table creation.
-    """ logger.info("[DB] Testing database connection...")
+    """logger.info("[DB] Testing database connection...")
     connected = await test_database_connection()
     if not connected:
         logger.error("[ERROR] Database connection failed!")
-        raise RuntimeError("Failed to connect to database") """
+        raise RuntimeError("Failed to connect to database")"""
     
     # Create all tables that are not yet in the database.
     # create_all will not overwrite existing tables.

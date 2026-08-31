@@ -50,3 +50,7 @@ class UserUpdate(SQLModel):
     last_name: str | None = Field(default=None, max_length=100)
     password: str | None = Field(default=None, min_length=8, max_length=90)
     profile: ProfileRead | None = None
+
+
+class UserDeleteConfirm(SQLModel):
+    current_password: str
