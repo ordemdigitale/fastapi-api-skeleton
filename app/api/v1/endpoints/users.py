@@ -38,7 +38,7 @@ from app.database.session import get_db
 from app.models.user import User
 from app.schemas.user import UserRead, UserUpdate, UserDeleteConfirm
 
-router = APIRouter(prefix="/users", tags=["Users"])
+router = APIRouter(prefix="/api/v1/users", tags=["Users"])
 
 # ── Self-service endpoints (user_router, mount at "/users")
 @router.get("/me", response_model=UserRead, status_code=status.HTTP_200_OK)

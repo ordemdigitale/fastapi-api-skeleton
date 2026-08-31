@@ -18,7 +18,7 @@ from app.models.user import User
 from app.schemas.user import UserRead, UserCreate
 from app.schemas.token import Token, TokenRefreshRequest
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
+router = APIRouter(prefix="/api/v1/auth", tags=["Authentication"])
 
 
 @router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
