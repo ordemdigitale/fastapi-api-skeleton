@@ -7,8 +7,13 @@ import uuid
 from datetime import datetime, timezone
 from pydantic import EmailStr, field_validator
 from sqlmodel import Field, Relationship, SQLModel
+from typing import Optional
+from typing import TYPE_CHECKING
 
 from app.models.refresh_token import RefreshToken # remove if it causes circular import
+
+if TYPE_CHECKING:
+    from app.models.refresh_token import RefreshToken
 
 # --- Reusable base schemas
 class UserBase(SQLModel):
@@ -62,12 +67,11 @@ class User(UserBase, table=True):
         description="Grants absolute permissions.",
     )
     date_joined: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         nullable=False,
-        description="Timestamp when account was created."
     )
     # ── Relationships
-    profile: "UserProfile | None" = Relationship(
+    profile: Optional["UserProfile"] = Relationship(
         back_populates="user",
         sa_relationship_kwargs={"uselist": False, "lazy": "selectin"},
     )

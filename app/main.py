@@ -35,12 +35,6 @@ app.add_middleware(
   allow_headers=["*"],
 )
 
-# Import API routers
-# from app.api.v1.endpoints.hello import hello_router
-
-# Include API routers with prefixes
-# app.include_router(hello_router, prefix="/api/v1/hello", tags=["hello"])
-
 # Root endpoint for basic health check
 @app.get("/")
 async def root():
@@ -48,3 +42,13 @@ async def root():
         "message": "If you see this, the API is working!",
         "status": "running"
 }
+
+# Import API routers
+from app.api.v1.endpoints.hello import router as hello_router
+from app.api.v1.endpoints.users import router as users_router
+from app.api.v1.endpoints.auth import router as auth_router
+
+# Include API routers with prefixes
+app.include_router(hello_router)
+app.include_router(users_router)
+app.include_router(auth_router)

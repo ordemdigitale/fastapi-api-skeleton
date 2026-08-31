@@ -6,7 +6,10 @@ Database model for managing persisted refresh tokens and session revocation.
 import uuid
 from datetime import datetime, timezone
 from sqlmodel import Field, Relationship, SQLModel
+from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from app.models.user import User
 
 class RefreshTokenBase(SQLModel):
     token_hash: str = Field(index=True, unique=True, nullable=False)
@@ -31,6 +34,8 @@ class RefreshToken(RefreshTokenBase, table=True):
         index=True,
     )
     created_at: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc),
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         nullable=False,
     )
+
+    user: "User" = Relationship(back_populates="refresh_tokens")

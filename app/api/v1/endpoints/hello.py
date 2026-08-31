@@ -5,10 +5,10 @@ API endpoint for the welcome/health-check functionality.
 """
 from fastapi import APIRouter, status
 
-hello_router = APIRouter()
+router = APIRouter(prefix="/api/v1/hello", tags=["hello"])
 
 # Endpoints:
-@hello_router.get("/", status_code=status.HTTP_200_OK)
+@router.get("/", status_code=status.HTTP_200_OK)
 async def welcome():
   """ Welcome endpoint — confirms the API is live. """
   return {

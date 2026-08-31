@@ -3,13 +3,13 @@ app/core/security.py
 --------------------
 Password hashing via pwdlib and JWT token operations using PyJWT.
 """
+import hashlib
 import uuid
 from datetime import datetime, timedelta, timezone
 import jwt
+from argon2.exceptions import Argon2Error, VerifyMismatchError
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
-import hashlib
-from argon2.exceptions import Argon2Error, VerifyMismatchError
 
 from app.core.config import settings
 
@@ -26,9 +26,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verify a plain text password against a hashed password."""
     try:
         return _password_hasher.verify(plain_password, hashed_password)
-    except VerifyMismatchError:
-        return False
-    except Argon2Error:
+    except (VerifyMismatchError, Argon2Error):
         return False
 
 
@@ -43,7 +41,8 @@ def _create_token(subject: str | uuid.UUID, expires_delta: timedelta, token_type
         "type": token_type,
     }
     token = jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
-    return token, expire
+    naive_expire = expire.replace(tzinfo=None)
+    return token, naive_expire
 
 
 def create_access_token(subject: str | uuid.UUID) -> str:
